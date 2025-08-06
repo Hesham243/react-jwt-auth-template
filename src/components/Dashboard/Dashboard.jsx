@@ -1,4 +1,3 @@
-
 const Dashboard = ({ user }) => {
   return (
     <main>
@@ -8,7 +7,7 @@ const Dashboard = ({ user }) => {
         of all of your things.
       </p>
     </main>
-  );
-};
+  )
+}
 
-export default Dashboard;
+export default Dashboard

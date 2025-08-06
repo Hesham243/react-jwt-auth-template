@@ -13,14 +13,13 @@ const signup = async (formData) => {
     }
 
     localStorage.setItem('token', json.token)
-    
+
     return json
   } catch (err) {
     console.log(err)
     throw err
   }
 }
-
 
 
 const signin = async (user) => {
@@ -48,4 +47,18 @@ const signin = async (user) => {
   }
 }
 
-export default { signup, signin }
+
+const getUser = () =>  {
+  const token = localStorage.getItem('token')
+  if (!token) return null
+  const user = JSON.parse(atob(token.split('.')[1]))
+  return user
+}
+
+
+const signout = () => {
+  localStorage.removeItem('token')
+}
+
+
+export default { signup, signin, getUser, signout }
